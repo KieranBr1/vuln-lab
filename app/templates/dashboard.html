@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+<head><title>Vuln Lab - Dashboard</title></head>
+<body>
+  <h1>Welcome, {{ username }}</h1>
+
+  {% if username == "admin" %}
+      <p>FLAG{sqli_login_bypass}</p>
+  {% endif %}
+
+  <a href="/logout">Log out</a>
+</body>
+</html>
