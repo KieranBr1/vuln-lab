@@ -8,6 +8,15 @@
       <p>FLAG{sqli_login_bypass}</p>
   {% endif %}
 
+  <h2>Your invoices</h2>
+  <ul>
+  {% for inv in invoices %}
+    <li><a href="/invoice/{{ inv['id'] }}">Invoice {{ inv['id'] }}</a></li>
+  {% else %}
+    <li>No invoices.</li>
+  {% endfor %}
+  </ul> 
+
   <a href="/logout">Log out</a>
 </body>
 </html>
