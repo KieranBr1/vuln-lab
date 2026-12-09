@@ -64,6 +64,12 @@ def login():
         ).fetchone()
         conn.close()
 
+        # Prevents users using a union SQL injection to access the invoice of another user
+        if user:
+            conn = get_db()
+            user = conn.execute("SELECT * FROM users WHERE username = ?", (user["username"],)).fetchone()
+            conn.close()
+                                 
         # used to prevent IDOR vulnerability being solved by the SQL vulnerability
         if user and user["username"] == "secret":
                 user = None
