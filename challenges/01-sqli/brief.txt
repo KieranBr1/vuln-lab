@@ -1,0 +1,9 @@
+Goal: Log in as the admin user without knowing the password.
+Difficulty: Easy
+
+1. Run the app located in the app folder: python app.py
+2. Open http://127.0.0.1:5000
+3. Find a way into the admin account
+
+Solution format: FLAG{xxxx_xxxxx_xxxxxx}
+See hints.txt for assistance.

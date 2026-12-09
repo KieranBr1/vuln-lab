@@ -1,0 +1,8 @@
+Hint 1: What does the app do with the text you type before it asks the database anything?
+
+
+Hint 2: What happens if your username contains a single quote?
+
+
+Hint 3: Using a SQL comment (remembering to close the single quote), the password can be skipped.
+
