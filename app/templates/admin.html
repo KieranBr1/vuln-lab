@@ -1,0 +1,8 @@
+{% if flag %}
+  <h1>Admin panel</h1>
+  <p>{{ flag }}</p>
+{% else %}
+  <h1>Access denied</h1>
+  <p>Admins only.</p>
+{% endif %}
+<a href="/dashboard">Back to dashboard</a>

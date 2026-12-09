@@ -1,6 +1,7 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, session, url_for, abort
+from flask import Flask, render_template, request, redirect, session, url_for, abort, make_response
+import base64
 
 app = Flask(__name__)
 app.secret_key = "dev-only-key"
@@ -51,7 +52,6 @@ def init_db():
 def index():
     return redirect(url_for("login"))
 
-
 @app.route("/login", methods=["GET", "POST"])
 def login():
     error = None
@@ -59,7 +59,6 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
         conn = get_db()
-        print(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'")
         user = conn.execute(
             f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
         ).fetchone()
@@ -72,7 +71,13 @@ def login():
         if user:
             session["username"] = user["username"]
             session["user_id"] = user["id"]
-            return redirect(url_for("dashboard"))
+
+            raw = f"user={user['username']};role=user"
+            value = base64.b64encode(raw.encode()).decode()
+            resp = make_response(redirect(url_for("dashboard")))
+            resp.set_cookie("auth", value)
+
+            return resp
         error = "Invalid username or password"
     return render_template("login.html", error=error)
 
@@ -88,11 +93,38 @@ def dashboard():
     
     return render_template("dashboard.html", username=session["username"], invoices=rows)
 
+def split_dict(text):
+    pairs = text.split(";")
+    result = {}
+    for pair in pairs:
+        key, value = pair.split("=")
+        result[key] = value
+    return result
+     
+
+@app.route("/admin")
+def admin():
+    if "user_id" not in session:
+            return redirect(url_for("login"))
+
+    role = None
+    try:
+        cookie = request.cookies.get("auth", "")
+        decoded_cookie = base64.b64decode(cookie).decode()
+        role = split_dict(decoded_cookie).get("role")
+    except ValueError:
+        pass
+
+    if role == "admin":
+        return render_template("admin.html", flag="FLAG{Cookie_hack_9201}")
+    return render_template("admin.html", flag=None)
 
 @app.route("/logout")
 def logout():
     session.clear()
-    return redirect(url_for("login"))
+    resp = make_response(redirect(url_for("login")))
+    resp.delete_cookie("auth")
+    return resp
 
 @app.route("/invoice/<int:invoice_id>")
 def invoice(invoice_id):
