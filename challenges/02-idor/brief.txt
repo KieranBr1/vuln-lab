@@ -1,0 +1,10 @@
+Goal: Find the flag stored in a different user's invoice.
+Difficulty: Easy
+
+1. Run the app located in the app folder: python app.py
+2. Open http://127.0.0.1:5000
+3. You are given Username: alice Password: alicepass1
+NOTE: Log in normally, techniques from challenge 1 are unnecessary.
+
+Solution format: FLAG{xxxx_xxxx_xxxx}
+See hints.txt for assistance.

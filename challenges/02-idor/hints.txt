@@ -1,0 +1,8 @@
+Hint 1: Is Alice's invoice the only one that exists?
+
+
+Hint 2: Open up Alice's invoice. What do you notice about the way its stored?
+
+
+Hint 3: What could you change to access another invoice?
+

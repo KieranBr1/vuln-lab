@@ -6,4 +6,4 @@ Difficulty: Easy
 3. Find a way into the admin account
 
 Solution format: FLAG{xxxx_xxxxx_xxxxxx}
-See hints.txt for assistance.
+See hints.txt for assistance. 

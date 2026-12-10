@@ -1,0 +1,32 @@
+----- Learning objectives -----
+- Explain the vulnerabilities associated with IDOR
+- Learn how to spot an identifier in a URL that could be tampered with
+- Describe how an ownership check prevents IDOR
+
+
+----- Explanation -----
+In app.py the route checks that the user is logged in, but not that the invoice belongs to them. This is an example of valid authentication with invalid authorisation. This is important as one user can access another's invoice. This could display private and confidential information.
+
+----- Walkthrough -----
+1. Log in as Alice, Username: alice Password: alicepass1
+2. Check Alice's invoice, notice the URL: http://127.0.0.1:5000/invoice/1001
+3. Try modifying this. For example, http://127.0.0.1:5000/invoice/1002.
+4. You are now on a different user's invoice. 
+5. Keep doing this until you get to 1005 and record the flag. 
+
+
+----- The code -----
+The vulnerable code does not check whether the invoice_id fetched is equal to the one owned by the currently signed in user. 
+    conn = get_db()
+    row = conn.execute("SELECT * FROM invoices WHERE id=?", (invoice_id,)).fetchone()
+    conn.close()
+
+To fix this a simple check can be used to ensure the user_id match eachother.
+	row = conn.execute(
+    		"SELECT * FROM invoices WHERE id = ? AND user_id = ?",
+    		(invoice_id, session["user_id"]),).fetchone()
+
+----- Extra notes -----
+Alternatively this could be accessed with a UNION SQL injection but this has been disabled for purposes of this challenge. 
+Another good practice is to use indirect references in the URL as to not use recognisable identifiers but this is not a replacement for object-level authorisation.
+ 
