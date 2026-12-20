@@ -1,0 +1,7 @@
+Hint 1: The admin page is open to some users and not others. How does the app know which kind of user you are?
+
+
+Hint 2: Open your browser's developer tools. Look at the application tab. What does the browser store about you?
+
+
+Hint 3: The cookie is encoded, not encrypted. See what it says. Can you modify it?

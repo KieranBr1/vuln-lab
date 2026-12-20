@@ -1,0 +1,11 @@
+Goal: Access the admin panel.
+Difficulty: Hard
+
+1. Run the app located in the app folder: python app.py
+2. Open http://127.0.0.1:5000
+3. Log in as username: alice password: alicepass1.
+4. Find a way into the admin panel.
+NOTE: Simply logging in as admin will not work. 
+
+Solution format: FLAG{xxxxxx_xxxx_xxxx}
+See hints.txt for assistance.
