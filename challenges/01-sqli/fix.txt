@@ -1,0 +1,12 @@
+----- The vulnerable code -----
+user = conn.execute(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'").fetchone()
+
+This is dangerous as characters like - (used in --) or ' are not interpreted as parameters but as SQL. This is because it takes the user input without parameterising or sanitising it.
+
+----- Secured code -----
+user = conn.execute("SELECT * FROM users WHERE username = ? AND password = ?", (username, password),).fetchone()
+
+This is secure because the query structure is sent first and the values separately. This means the input cannot be read as SQL. 
+
+----- TLDR -----
+Use parametrised queries, never build SQL joining strings
