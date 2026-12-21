@@ -1,0 +1,27 @@
+----- The vulnerable code -----
+raw = f"user={user['username']};role=user"
+value = base64.b64encode(raw.encode()).decode()
+resp = make_response(redirect(url_for("dashboard")))
+resp.set_cookie("auth", value)
+
+This is the primary vulnerable code. There are several issues with this approach. Firstly, it is not signed or properly encrypted, only encoded. This means it can just as easily be decoded, revealing the cookies' structure is very easy to understand and modify (user=_;role=_). 
+
+cookie = request.cookies.get("auth", "")
+decoded_cookie = base64.b64decode(cookie).decode()
+role = split_dict(decoded_cookie).get("role")
+
+It is worth noting that this block of code in admin to get the role blindly accepts the cookie's authenticity. 
+
+----- Secured code -----
+conn = get_db()
+row = conn.execute("SELECT role FROM users WHERE id = ?", (session["user_id"],)
+	).fetchone()
+conn.close()
+
+if row and row["role"] == "admin":
+	return render_template("admin.html", flag="FLAG{Cookie_hack_9201}")
+
+The very simplest fix is to remove the cookie altogether and instead use Flask's inbuilt signing with a secret key in the session. Hence, just getting the user's role from the database is better.
+
+----- TLDR -----
+Never trust data the client controls. Decide permissions on the server.

@@ -1,10 +1,11 @@
 import os
 import sqlite3
-from flask import Flask, render_template, request, redirect, session, url_for, abort, make_response
-import base64
+from flask import Flask, render_template, request, redirect, session, url_for, abort
 
 app = Flask(__name__)
-app.secret_key = "dev-only-key"
+# This adds the ability to override the key, see fix.txt
+app.secret_key = os.environ.get("SECRET_KEY", "backup")
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 DB = os.path.join(os.path.dirname(__file__), "users.db")
 
 
@@ -61,19 +62,14 @@ def login():
         conn = get_db()
         # Parameterised queries to secure challenge 1
         user = conn.execute("SELECT * FROM users WHERE username = ? AND password = ?", (username, password),).fetchone()
-
         conn.close()
 
         if user:
+            # Removes the need for an auth cookie by using Flask's secret key to secure challenge 3
             session["username"] = user["username"]
             session["user_id"] = user["id"]
-
-            raw = f"user={user['username']};role=user"
-            value = base64.b64encode(raw.encode()).decode()
-            resp = make_response(redirect(url_for("dashboard")))
-            resp.set_cookie("auth", value)
-
-            return resp
+            return redirect(url_for("dashboard"))
+        
         error = "Invalid username or password"
     return render_template("login.html", error=error)
 
@@ -88,39 +84,29 @@ def dashboard():
     conn.close()
     
     return render_template("dashboard.html", username=session["username"], invoices=rows)
-
-def split_dict(text):
-    pairs = text.split(";")
-    result = {}
-    for pair in pairs:
-        key, value = pair.split("=")
-        result[key] = value
-    return result
-     
+    
 
 @app.route("/admin")
 def admin():
     if "user_id" not in session:
-            return redirect(url_for("login"))
+        return redirect(url_for("login"))
 
-    role = None
-    try:
-        cookie = request.cookies.get("auth", "")
-        decoded_cookie = base64.b64decode(cookie).decode()
-        role = split_dict(decoded_cookie).get("role")
-    except ValueError:
-        pass
+    conn = get_db()
+    row = conn.execute(
+        "SELECT role FROM users WHERE id = ?", (session["user_id"],)
+    ).fetchone()
+    conn.close()
 
-    if role == "admin":
+    # Accessed by the role instead of an auth cookie, secures challenge 3
+    if row and row["role"] == "admin":
         return render_template("admin.html", flag="FLAG{Cookie_hack_9201}")
     return render_template("admin.html", flag=None)
 
 @app.route("/logout")
 def logout():
+    # Only clears session, not the cookie as it has been deleted as part of securing challenge 3
     session.clear()
-    resp = make_response(redirect(url_for("login")))
-    resp.delete_cookie("auth")
-    return resp
+    return redirect(url_for("login"))
 
 @app.route("/invoice/<int:invoice_id>")
 def invoice(invoice_id):
@@ -140,4 +126,4 @@ def invoice(invoice_id):
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="127.0.0.1", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=5001, debug=True)

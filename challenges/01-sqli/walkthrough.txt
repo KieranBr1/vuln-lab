@@ -16,15 +16,8 @@ Step 1: Try a normal login with username admin and any password. Getting back in
 Step 2: Try 'OR 1=1 -- and notice how it doesn't log you into admin but alice. 
 Step 3: Input admin'-- into the username query an press log in, getting the flag. 
 
------ The code -----
-The vulnerable code is as follows:
-user = conn.execute(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'").fetchone()
-This is dangerous as characters like - or ' are not interpreted as parameters but as SQL. 
-
-This is because it takes the user input without parameterising or sanitising it. Better code would be:
-user = conn.execute("SELECT * FROM users WHERE username = ? AND password = ?", (username, password),).fetchone()
-
 ----- Extra notes -----
+See fix for how to secure this.
 Trying to use ' OR 1=1 in the any field will fail to produce the flag as it will sign you into the first person in the users table Alice. 
 Further SQL injections exist. Notably I have blocked a UNION-based injection to prevent accessing a further challenge's flag. 
 
