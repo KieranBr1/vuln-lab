@@ -59,14 +59,10 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
         conn = get_db()
+        # Parameterised queries to secure challenge 1
         user = conn.execute("SELECT * FROM users WHERE username = ? AND password = ?", (username, password),).fetchone()
 
         conn.close()
-
-                                 
-        # used to prevent IDOR vulnerability being solved by the SQL vulnerability
-        if user and user["username"] == "secret":
-                user = None
 
         if user:
             session["username"] = user["username"]
@@ -132,7 +128,9 @@ def invoice(invoice_id):
         return redirect(url_for("login"))
 
     conn = get_db()
-    row = conn.execute("SELECT * FROM invoices WHERE id=?", (invoice_id,)).fetchone()
+    # Checks if an invoice with this id exists for this user, secures challenge 2
+    row = conn.execute("SELECT * FROM invoices WHERE id = ? AND user_id = ?",
+    		(invoice_id, session["user_id"]),).fetchone()    
     conn.close()
 
     if row is None:

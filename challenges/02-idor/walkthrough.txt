@@ -14,18 +14,6 @@ In app.py the route checks that the user is logged in, but not that the invoice 
 4. You are now on a different user's invoice. 
 5. Keep doing this until you get to 1005 and record the flag. 
 
-
------ The code -----
-The vulnerable code does not check whether the invoice_id fetched is equal to the one owned by the currently signed in user. 
-    conn = get_db()
-    row = conn.execute("SELECT * FROM invoices WHERE id=?", (invoice_id,)).fetchone()
-    conn.close()
-
-To fix this a simple check can be used to ensure the user_id match eachother.
-	row = conn.execute(
-    		"SELECT * FROM invoices WHERE id = ? AND user_id = ?",
-    		(invoice_id, session["user_id"]),).fetchone()
-
 ----- Extra notes -----
 Alternatively this could be accessed with a UNION SQL injection but this has been disabled for purposes of this challenge. 
 Another good practice is to use indirect references in the URL as to not use recognisable identifiers but this is not a replacement for object-level authorisation.
