@@ -17,11 +17,11 @@ You need to have Docker desktop running for one command set-up. Install from: ht
 
 Run the following lines in PowerShell or your command line:
 
-git clone https://github.com/kieranbrookes07/vuln-lab.git
-
-cd vuln-lab
-
-docker compose up --build
+	git clone https://github.com/kieranbrookes07/vuln-lab.git
+	
+	cd vuln-lab
+	
+	docker compose up --build
 
 The vulnerable lab can be accessed on your browser with URL: http://127.0.0.1:5000
 
@@ -29,15 +29,15 @@ The secure lab can be accessed on your browser with URL: http://127.0.0.1:5001
 
 Stop running with Ctrl+C and then type into your command line:
 
-docker compose down
+	docker compose down
 
 Alternatively, without Docker run:
 
-pip install -r requirements.txt
-
-py app/app.py
-
-py app_secure/app.py
+	pip install -r requirements.txt
+	
+	py app/app.py
+	
+	py app_secure/app.py
 
 (and if this doesn't work try python instead of py)
 
