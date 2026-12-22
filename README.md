@@ -62,13 +62,13 @@ The source code contains both the login details and the flags so this provides s
 The default secret key is visible in the repo. Anyone running the default setup could forge a session cookie. A real deployment must set secret key (SECRET_KEY) to a secure string. This can be done manually.
 
 -- Not fixed in the secure version 
-	Passwords would need to be hashed instead of plaintext.
+
+Passwords would need to be hashed instead of plaintext.
 	
-	Login rate limiting would be necessary to prevent brute force attacks.
+Login rate limiting would be necessary to prevent brute force attacks.
 	
-	The app would need to be run over HTTPS for a secure cookie.
-	
-		* I may update the program in the future with additional exploit challenges based off these and their relevant fixes.
+The app would need to be run over HTTPS for a secure cookie.
+	* I may update the program in the future with additional exploit challenges based off these and their relevant fixes.
 
 ## What I learned building this 
 -- Chained flaws 
