@@ -46,17 +46,20 @@ The source code contains both the login details and the flags so this provides s
 The default secret key is visible in the repo. Anyone running the default setup could forge a session cookie. A real deployment must set secret key (SECRET_KEY) to a secure string. This can be done manually.
 
 -- Not fixed in the secure version 
-Passwords would need to be hashed instead of plaintext.
-Login rate limiting would be necessary to prevent brute force attacks.
-The app would need to be run over HTTPS for a secure cookie.
-	* I may update the program in the future with additional exploit challenges based off these and their relevant fixes.
+	Passwords would need to be hashed instead of plaintext.
+	Login rate limiting would be necessary to prevent brute force attacks.
+	The app would need to be run over HTTPS for a secure cookie.
+		* I may update the program in the future with additional exploit challenges based off these and their relevant fixes.
 
 ## What I learned building this 
-Chained flaws - While testing, I found my SQL injection could access the flag for the IDOR challenge in two separate fashions (logging in but also by combining tables). Hence, I closed this by re-fetching the user with a parameterised query. This shows that vulnerabilities can stack and chain to form routes to access even more data. 
+-- Chained flaws 
+While testing, I found my SQL injection could access the flag for the IDOR challenge in two separate fashions (logging in but also by combining tables). Hence, I closed this by re-fetching the user with a parameterised query. This shows that vulnerabilities can stack and chain to form routes to access even more data. 
 
-Flask and Docker - I learned some of the basics for these and feel more confident using them in the future.
+-- Flask and Docker 
+I learned some of the basics for these and feel more confident using them in the future.
 
-Writing for beginners - Hints and walkthroughs are meant for users with very little technical knowledge and so I had to learn how to explain technical concepts simply.
+-- Writing for beginners
+Hints and walkthroughs are meant for users with very little technical knowledge and so I had to learn how to explain technical concepts simply.
 
 
 
